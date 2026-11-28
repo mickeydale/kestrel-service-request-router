@@ -1,0 +1,10 @@
+train.csv
+test_unlabelled.csv
+resolution_log.csv
+model.joblib
+email-thread.txt
+ops-policy.pdf
+teams.csv
+README.txt
+__pycache__/
+*.pyc

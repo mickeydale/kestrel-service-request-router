@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel Service-Request Router</title>
+  <style>
+    body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#172033;background:#f7f9fc}
+    .card{background:white;border-radius:12px;padding:24px;box-shadow:0 3px 15px #dde3ed}
+    label{display:block;font-weight:bold;margin-top:14px} input,textarea,select,button{width:100%;box-sizing:border-box;padding:10px;margin-top:6px}
+    button{background:#146c94;color:white;border:none;border-radius:6px;font-weight:bold;cursor:pointer;margin-top:18px}
+    #result{margin-top:18px;padding:14px;border-left:5px solid #146c94;background:#eef7fb}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Service-Request Router</h1>
+    <label>Request text</label><textarea id="text" rows="5" placeholder="Example: water purifier is leaking from the bottom"></textarea>
+    <label>Product family</label><input id="product" value="Water Purifier">
+    <label>Warranty status</label><select id="warranty"><option>in_warranty</option><option>shield</option><option>out_of_warranty</option></select>
+    <button onclick="route()">Route request</button>
+    <div id="result" hidden></div>
+  </div>
+  <script>
+  async function route(){
+    const record={request_text:document.getElementById('text').value,product_family:document.getElementById('product').value,warranty_status:document.getElementById('warranty').value};
+    const box=document.getElementById('result'); box.hidden=false; box.textContent='Routing...';
+    try{const r=await fetch('/route',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});const d=await r.json();
+      box.innerHTML=r.ok?'<b>Team: '+d.team+'</b><br>'+d.reasons.join('<br>')+'<br><small>Method: '+d.method+'</small>':'Error: '+(d.error||r.status);}catch(e){box.textContent='Could not reach the local service.'}
+  }
+  </script>
+</body>
+</html>
